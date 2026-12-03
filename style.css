@@ -1,0 +1,102 @@
+/* TOMORI LP — デザイン画そのまま版（モーションは KIRI BOTTLE LP と同方式） */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: #11110F; }
+
+.lp { width: 100%; }
+
+/* 画像は幅100%・高さ自動、隙間なく積む（セクション同士は黒背景で地続き）。
+   overflow: hidden で、拡大・パララックスではみ出した分を各セクション内で切り取る。 */
+.sec { position: relative; margin: 0; line-height: 0; overflow: hidden; }
+.sec__in, .sec__px { position: relative; }
+.sec picture, .sec img { display: block; width: 100%; height: auto; }
+
+/* 透明リンク：描かれたボタン／ナビの上に重ねる。
+   .sec__px（画像と同じ大きさ）基準の % 配置なので、拡大・パララックス時も画像と一緒に動く。
+   座標はスマホ（SP画像）がデフォルト、PC はメディアクエリで上書き。 */
+.hit {
+  position: absolute;
+  display: block;
+  border-radius: 999px;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+.hit:focus-visible { outline: 3px solid #E8B04B; outline-offset: 2px; }
+
+.hit--fv   { left: 7.9%;  top: 83.4%; width: 84.3%; height: 10.3%; }
+.hit--menu { left: 13.1%; top: 88.6%; width: 73.7%; height: 8.5%; }
+.hit--cta  { left: 12.2%; top: 50.8%; width: 75.6%; height: 10.8%; }
+.navpc { display: none; }
+.hit--snav1 { left: 11.0%; top: 9.5%; width: 13.0%; height: 4.5%; border-radius: 8px; }
+.hit--snav2 { left: 35.5%; top: 9.5%; width: 12.5%; height: 4.5%; border-radius: 8px; }
+.hit--snav3 { left: 58.0%; top: 9.5%; width: 8.0%;  height: 4.5%; border-radius: 8px; }
+.hit--snav4 { left: 74.0%; top: 9.5%; width: 15.0%; height: 4.5%; border-radius: 8px; }
+
+@media (min-width: 768px) {
+  .navsp { display: none; }
+  .hit--fv   { left: 6.8%;  top: 74.3%; width: 27.3%; height: 11.3%; }
+  .hit--menu { left: 3.9%;  top: 83.5%; width: 32.4%; height: 10.5%; }
+  .hit--cta  { left: 25.2%; top: 61.0%; width: 49.5%; height: 19.0%; }
+  .navpc { display: block; }
+  .hit--nav1 { left: 64.0%; top: 3.5%; width: 8.0%; height: 9%; border-radius: 8px; }
+  .hit--nav2 { left: 73.0%; top: 3.5%; width: 7.0%; height: 9%; border-radius: 8px; }
+  .hit--nav3 { left: 81.3%; top: 3.5%; width: 5.0%; height: 9%; border-radius: 8px; }
+  .hit--nav4 { left: 88.0%; top: 3.5%; width: 8.0%; height: 9%; border-radius: 8px; }
+}
+
+/* ===== モーション =====
+   .motion は <head> 内のスクリプトが付与（JS有効かつ reduced-motion でない時のみ）。
+   隠す指定はすべて .motion 配下なので、JS無効時は画像が常にそのまま見える。 */
+
+/* 1. FVの登場：opacity 0→1 ＋ scale 1.04→1（1.2秒 ease-out） */
+.motion .sec--fv .sec__in { opacity: 0; transform: scale(1.04); }
+.motion .sec--fv.is-in .sec__in {
+  opacity: 1; transform: none;
+  transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+}
+
+/* 2. スクロール連動の出現：opacity 0→1 ＋ 下から24px（0.9秒 ease-out）
+   is-pending は script.js が画面外のセクションにだけ付ける。 */
+.motion .sec.is-pending .sec__in { opacity: 0; transform: translate3d(0, 24px, 0); }
+.motion .sec.is-shown .sec__in {
+  opacity: 1; transform: none;
+  transition: opacity .9s ease-out, transform .9s ease-out;
+}
+
+/* 3. パララックス：画像レイヤーを1.06倍にして上下3%ずつ余白を作り、
+   script.js がその余白の範囲内（最大10px）で上下にずらす。
+   FV（ヘッダーが上端）と MENU（ボタンが下端）は見切れ防止のため対象外（.sec--nopsx）。 */
+.motion .sec__px {
+  transform: translate3d(0, 0, 0) scale(1.06);
+  will-change: transform;
+}
+.motion .sec--nopsx .sec__px {
+  transform: none;
+  will-change: auto;
+}
+
+/* 4. ボタンのホバー：ごく薄い白い光沢が一度流れる */
+@media (hover: hover) {
+  .motion .hit::after {
+    content: "";
+    position: absolute; top: 0; bottom: 0; left: 0;
+    width: 60%;
+    background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.16) 50%, rgba(255,255,255,0) 100%);
+    transform: translateX(-120%);
+    pointer-events: none;
+  }
+  .motion .hit:hover::after {
+    transform: translateX(200%);
+    transition: transform .9s ease-out;
+  }
+}
+
+/* 5. 動きを減らす設定では全ての動きを止める */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .motion .sec__in, .motion .sec__px {
+    opacity: 1 !important; transform: none !important; transition: none !important;
+  }
+  .motion .hit::after { display: none; }
+}
