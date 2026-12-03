@@ -1,118 +1,189 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>炭火と藁焼き 燈 - TOMORI｜仙台・国分町の炭火居酒屋</title>
-  <meta name="description" content="仙台・国分町の炭火居酒屋。炭火の香りと、藁焼きの力強い香ばしさで、東北の旬と銘酒をゆっくりと味わうひとときを。">
-  <script>
-    /* JSが動き、かつ動きを減らす設定でない時だけ motion クラスを付ける。
-       CSS側の「隠す」指定はすべて .motion 配下なので、JS無効時は画像が常に見える。 */
-    (function (d) {
-      var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (rm) return;
-      d.documentElement.className += ' motion';
-      /* 保険：script.js が読めなくても FV は必ず表示する */
-      setTimeout(function () {
-        var fv = d.querySelector('.sec--fv');
-        if (fv) fv.classList.add('is-in');
-      }, 2500);
-    })(document);
-  </script>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>炭火と藁焼き 燈 - TOMORI｜仙台・国分町の炭火居酒屋</title>
+<meta name="description" content="仙台・国分町の炭火居酒屋「炭火と藁焼き 燈 - TOMORI」。東北各地から届く旬の食材を、炭火と藁焼きを中心としたシンプルな調理で仕上げます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className += ' js';</script>
 </head>
 <body>
-<main class="lp">
 
-  <section class="sec sec--fv sec--nopsx" id="top">
-    <div class="sec__in"><div class="sec__px">
-      <picture>
-        <source media="(min-width: 768px)" srcset="pc-fv.webp" width="1672" height="941">
-        <img src="sp-fv.webp" width="1024" height="1536" fetchpriority="high" alt="炭火と藁焼き 燈 - TOMORI。仙台・国分町の炭火居酒屋。火を囲み、東北を味わう。炭火の香りと、藁焼きの力強い香ばしさで、東北の旬と銘酒をゆっくりと味わうひとときを。">
-      </picture>
-      <nav class="navpc" aria-label="メニュー">
-        <a class="hit hit--nav1" href="#menu" aria-label="お品書き"></a>
-        <a class="hit hit--nav2" href="#feature" aria-label="こだわり"></a>
-        <a class="hit hit--nav3" href="#scene" aria-label="お席"></a>
-        <a class="hit hit--nav4" href="#access" aria-label="店舗情報"></a>
-      </nav>
-      <nav class="navsp" aria-label="メニュー">
-        <a class="hit hit--snav1" href="#menu" aria-label="お品書き"></a>
-        <a class="hit hit--snav2" href="#feature" aria-label="こだわり"></a>
-        <a class="hit hit--snav3" href="#scene" aria-label="お席"></a>
-        <a class="hit hit--snav4" href="#access" aria-label="店舗情報"></a>
-      </nav>
-      <a class="hit hit--fv" href="#access" aria-label="席を予約する"></a>
-    </div></div>
+<header class="fv" id="top">
+  <div class="fv__bg"><img src="ph-fv.webp" alt="炭火グリルの炎とカウンター席" fetchpriority="high"></div>
+  <div class="fv__shade"></div>
+
+  <div class="fv__head">
+    <a class="brand" href="#top">
+      <span class="brand__pre">炭火と藁焼き</span>
+      <span class="brand__mark">燈</span>
+      <span class="brand__en">- TOMORI</span>
+    </a>
+    <nav class="fv__nav">
+      <a href="#menu">お品書き</a>
+      <a href="#feature">こだわり</a>
+      <a href="#scene">お席</a>
+      <a href="#access">店舗情報</a>
+    </nav>
+  </div>
+
+  <div class="fv__body rv rv--blur">
+    <p class="fv__kicker">仙台・国分町の炭火居酒屋</p>
+    <h1 class="fv__title"><em>火</em><span class="sm">を</span>囲み<span class="sm">、</span><br><em>東北</em><span class="sm">を</span>味わう。</h1>
+    <p class="fv__sub">炭火の香りと、藁焼きの力強い香ばしさで、<br>東北の旬と銘酒をゆっくりと味わうひとときを。</p>
+    <a class="btn" href="#access">席を予約する <span class="btn__arrow">→</span></a>
+    <p class="fv__note">営業時間 17:00–23:00｜コース ¥6,600〜</p>
+  </div>
+</header>
+
+<main>
+
+  <!-- CONCEPT -->
+  <section class="sec" id="concept">
+    <div class="wrap">
+      <p class="label rv">CONCEPT</p>
+      <h2 class="sec__title rv rv--blur">食材の良さを、<em>火</em>の力で<br>もっとシンプルに。</h2>
+      <p class="sec__text rv">宮城の魚介、山形の野菜、岩手の肉。東北各地から届く旬の食材を、炭火と藁焼きを中心としたシンプルな調理で仕上げます。余計なものを足さず、素材が持つ香りや旨みを楽しんでいただく。それが、燈の料理です。</p>
+      <figure class="photo rv rv--zoom" data-px><img src="ph-concept.webp" alt="網の上で焼かれる魚" loading="lazy"></figure>
+    </div>
   </section>
 
-  <section class="sec" data-reveal data-rv="blur" id="concept">
-    <div class="sec__in"><div class="sec__px">
-      <picture>
-        <source media="(min-width: 768px)" srcset="pc-concept.webp" width="1672" height="941">
-        <img src="sp-concept.webp" width="941" height="1672" loading="lazy" alt="CONCEPT。食材の良さを、火の力でもっとシンプルに。宮城の魚介、山形の野菜、岩手の肉。東北各地から届く旬の食材を、炭火と藁焼きを中心としたシンプルな調理で仕上げます。">
-      </picture>
-    </div></div>
+  <!-- FEATURE -->
+  <section class="sec sec--alt" id="feature">
+    <div class="wrap">
+      <p class="label rv">FEATURE</p>
+      <div class="features">
+        <article class="feat rv rv--left">
+          <figure class="feat__photo" data-px><img src="ph-f1.webp" alt="東北各地から届く旬の食材" loading="lazy"></figure>
+          <p class="feat__num">01</p>
+          <h3 class="feat__title">東北から届く、旬の食材</h3>
+          <p class="feat__text">その日仕入れた食材から献立を組み立てるため、季節によって料理が変わります。</p>
+        </article>
+        <article class="feat rv">
+          <figure class="feat__photo" data-px><img src="ph-f2.webp" alt="藁焼きの炎" loading="lazy"></figure>
+          <p class="feat__num">02</p>
+          <h3 class="feat__title">香りまで楽しむ藁焼き</h3>
+          <p class="feat__text">高温の炎で一気に表面を焼き上げ、食材の旨みと香ばしさを閉じ込めます。</p>
+        </article>
+        <article class="feat rv rv--right">
+          <figure class="feat__photo" data-px><img src="ph-f3.webp" alt="東北の日本酒" loading="lazy"></figure>
+          <p class="feat__num">03</p>
+          <h3 class="feat__title">料理に合わせた東北の酒</h3>
+          <p class="feat__text">宮城・山形・秋田を中心に、料理との相性を考えた日本酒をご用意しています。</p>
+        </article>
+      </div>
+    </div>
   </section>
 
-  <section class="sec" data-reveal data-rv="zoom" id="feature">
-    <div class="sec__in"><div class="sec__px">
-      <picture>
-        <source media="(min-width: 768px)" srcset="pc-feature.webp" width="1672" height="941">
-        <img src="sp-feature.webp" width="1024" height="1536" loading="lazy" alt="FEATURE。01 東北から届く、旬の食材。02 香りまで楽しむ藁焼き。03 料理に合わせた東北の酒。">
-      </picture>
-    </div></div>
+  <!-- MENU -->
+  <section class="sec" id="menu">
+    <div class="wrap">
+      <p class="label rv">MENU</p>
+      <h2 class="sec__title rv rv--blur">お品書き</h2>
+      <div class="courses">
+        <article class="course rv rv--left">
+          <figure class="course__photo" data-px><img src="ph-m1.webp" alt="おまかせ燈コースの一品" loading="lazy"></figure>
+          <h3 class="course__name">おまかせ燈コース</h3>
+          <p class="course__price">¥6,600 <span>/ 1名</span></p>
+          <ul class="course__items">
+            <li>旬菜</li><li>お造り</li><li>藁焼き</li><li>炭火焼</li><li>季節の逸品</li><li>〆</li><li>甘味</li>
+          </ul>
+        </article>
+        <article class="course rv rv--right">
+          <figure class="course__photo" data-px><img src="ph-m2.webp" alt="東北旬彩コースの一品" loading="lazy"></figure>
+          <h3 class="course__name">東北旬彩コース</h3>
+          <p class="course__price">¥8,800 <span>/ 1名</span></p>
+          <p class="course__desc">記念日や会食にもおすすめの、旬の食材を贅沢に使用したコースです。</p>
+        </article>
+      </div>
+      <div class="sec__cta rv">
+        <a class="btn" href="#access">コースを予約する <span class="btn__arrow">→</span></a>
+      </div>
+    </div>
   </section>
 
-  <section class="sec sec--nopsx sec--menu" data-reveal data-rv="left" id="menu">
-    <div class="sec__in"><div class="sec__px">
-      <picture>
-        <source media="(min-width: 768px)" srcset="pc-menu.webp" width="1670" height="941">
-        <img src="sp-menu.webp" width="1024" height="1536" loading="lazy" alt="MENU。おまかせ燈コース ¥6,600 / 1名（旬菜／お造り／藁焼き／炭火焼／季節の逸品／〆／甘味）。東北旬彩コース ¥8,800 / 1名。">
-      </picture>
-      <a class="hit hit--menu" href="#access" aria-label="コースを予約する"></a>
-    </div></div>
+  <!-- SCENE -->
+  <section class="sec sec--alt" id="scene">
+    <div class="wrap scene">
+      <div class="scene__body">
+        <p class="label rv">SCENE</p>
+        <h2 class="sec__title rv rv--blur">大切な人と過ごす<em>夜</em>に。</h2>
+        <ul class="tags rv">
+          <li>記念日</li>
+          <li>デート</li>
+          <li>会食・接待</li>
+          <li>旅行のお食事</li>
+        </ul>
+        <p class="sec__text rv">カウンター8席、テーブル12席。落ち着いた空間でゆっくりと料理をお楽しみください。</p>
+      </div>
+      <figure class="photo scene__photo rv rv--zoom" data-px><img src="ph-scene.webp" alt="カウンターとテーブル席の店内" loading="lazy"></figure>
+    </div>
   </section>
 
-  <section class="sec" data-reveal data-rv="right" id="scene">
-    <div class="sec__in"><div class="sec__px">
-      <picture>
-        <source media="(min-width: 768px)" srcset="pc-scene.webp" width="1671" height="941">
-        <img src="sp-scene.webp" width="941" height="1672" loading="lazy" alt="SCENE。大切な人と過ごす夜に。記念日／デート／会食・接待／旅行のお食事。カウンター8席、テーブル12席。落ち着いた空間でゆっくりと料理をお楽しみください。">
-      </picture>
-    </div></div>
+  <!-- VOICE -->
+  <section class="sec sec--voice" id="voice">
+    <div class="voice__bg"><img src="ph-access.webp" alt="" loading="lazy"></div>
+    <div class="wrap">
+      <p class="label rv">VOICE</p>
+      <h2 class="sec__title rv rv--blur">お客様の声</h2>
+      <div class="voices">
+        <article class="voice rv rv--left">
+          <p class="voice__stars">★★★★★</p>
+          <h3 class="voice__head">旅の最後の夜に選んで、正解でした</h3>
+          <p class="voice__text">藁焼きの香りの良さにびっくり。宮城のお酒との組み合わせも教えてもらえて、楽しい夜になりました。</p>
+          <p class="voice__who">東京都・30代女性</p>
+        </article>
+        <article class="voice rv rv--right">
+          <p class="voice__stars">★★★★★</p>
+          <h3 class="voice__head">接待にも使いやすいお店です</h3>
+          <p class="voice__text">落ち着いて話せるし、料理もちゃんと印象に残るので、県外のお客様との会食で使っています。</p>
+          <p class="voice__who">仙台市・40代男性</p>
+        </article>
+      </div>
+    </div>
   </section>
 
-  <section class="sec" data-reveal data-rv="blur" id="voice">
-    <div class="sec__in"><div class="sec__px">
-      <picture>
-        <source media="(min-width: 768px)" srcset="pc-voice.webp" width="1670" height="941">
-        <img src="sp-voice.webp" width="941" height="1672" loading="lazy" alt="VOICE。東京都・30代女性「旅の最後の夜に選んで、正解でした」。仙台市・40代男性「接待にも使いやすいお店です」。">
-      </picture>
-    </div></div>
+  <!-- ACCESS -->
+  <section class="sec" id="access">
+    <div class="wrap access">
+      <div class="access__body">
+        <p class="label rv">ACCESS</p>
+        <h2 class="access__name rv rv--blur">炭火と藁焼き 燈 - TOMORI</h2>
+        <dl class="access__list rv">
+          <div><dt>住所</dt><dd>〒980-XXXX 宮城県仙台市青葉区国分町X-X-X</dd></div>
+          <div><dt>アクセス</dt><dd>地下鉄勾当台公園駅 徒歩5分</dd></div>
+          <div><dt>営業時間</dt><dd>17:00 - 23:00</dd></div>
+          <div><dt>定休日</dt><dd>日曜日</dd></div>
+        </dl>
+      </div>
+      <figure class="photo access__photo rv rv--zoom" data-px><img src="ph-access.webp" alt="暖簾と行灯のある店構え" loading="lazy"></figure>
+    </div>
   </section>
 
-  <section class="sec" data-reveal data-rv="zoom" id="access">
-    <div class="sec__in"><div class="sec__px">
-      <picture>
-        <source media="(min-width: 768px)" srcset="pc-access.webp" width="1672" height="941">
-        <img src="sp-access.webp" width="941" height="1672" loading="lazy" alt="ACCESS。炭火と藁焼き 燈 - TOMORI。〒980-XXXX 宮城県仙台市青葉区国分町X-X-X。地下鉄勾当台公園駅 徒歩5分。営業時間 17:00–23:00。定休日 日曜日。">
-      </picture>
-    </div></div>
-  </section>
-
-  <section class="sec" data-reveal id="cta">
-    <div class="sec__in"><div class="sec__px">
-      <picture>
-        <source media="(min-width: 768px)" srcset="pc-cta.webp" width="1670" height="941">
-        <img src="sp-cta.webp" width="1024" height="1536" loading="lazy" alt="今夜を、少し特別に。旬の料理とともに、ゆっくりとした時間をお楽しみください。">
-      </picture>
-      <a class="hit hit--cta" href="#access" aria-label="席を予約する"></a>
-    </div></div>
+  <!-- CTA -->
+  <section class="cta">
+    <div class="cta__bg"><img src="ph-fv.webp" alt="" loading="lazy"></div>
+    <div class="cta__shade"></div>
+    <div class="cta__body rv rv--blur">
+      <h2 class="cta__title">今夜を、少し<em>特別</em>に。</h2>
+      <p class="cta__sub">旬の料理とともに、ゆっくりとした時間をお楽しみください。</p>
+      <a class="btn" href="#access">席を予約する <span class="btn__arrow">→</span></a>
+      <p class="cta__note">営業時間 17:00–23:00・定休日 日曜日｜コース ¥6,600〜</p>
+    </div>
   </section>
 
 </main>
+
+<footer class="footer">
+  <p class="footer__brand">炭火と藁焼き 燈 - TOMORI</p>
+  <p class="footer__note">〒980-XXXX 宮城県仙台市青葉区国分町X-X-X｜17:00 - 23:00（日曜定休）</p>
+</footer>
+
 <canvas id="embers" aria-hidden="true"></canvas>
+<script src="script.js"></script>
 </body>
 </html>
