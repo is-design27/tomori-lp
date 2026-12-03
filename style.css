@@ -10,6 +10,23 @@ body { background: #11110F; }
    overflow: hidden で、拡大・パララックスではみ出した分を各セクション内で切り取る。 */
 .sec { position: relative; margin: 0; line-height: 0; overflow: hidden; }
 .sec__in, .sec__px { position: relative; }
+
+/* セクションの継ぎ目を溶かす：上下の端を基調色（#11110F）へグラデーションでフェードさせ、
+   画像同士が切り貼りに見えず、地続きに流れるようにする。操作リンクより下の層に置き、
+   pointer-events は切る。FVの上端だけはページ先頭なので付けない。 */
+.sec::before, .sec::after {
+  content: "";
+  position: absolute; left: 0; right: 0;
+  height: 9%;
+  z-index: 2;
+  pointer-events: none;
+}
+.sec::before { top: 0; background: linear-gradient(to bottom, #11110F, rgba(17,17,15,0)); }
+.sec::after { bottom: 0; background: linear-gradient(to top, #11110F, rgba(17,17,15,0)); }
+.sec--fv::before { display: none; }
+/* FVとMENUは下端近くに予約ボタンがあるため、下端フェードを付けない
+   （継ぎ目は次のセクションの上端フェードで受ける） */
+.sec--fv::after, .sec--menu::after { display: none; }
 .sec picture, .sec img { display: block; width: 100%; height: auto; }
 
 /* 透明リンク：描かれたボタン／ナビの上に重ねる。
@@ -99,4 +116,38 @@ body { background: #11110F; }
     opacity: 1 !important; transform: none !important; transition: none !important;
   }
   .motion .hit::after { display: none; }
+}
+
+/* ===== A：出現バリエーション ===== */
+.motion .sec.is-pending[data-rv="blur"] .sec__in { opacity: 0; filter: blur(14px); transform: scale(1.02); }
+.motion .sec.is-shown[data-rv="blur"] .sec__in { transition: opacity 1s ease-out, filter 1s ease-out, transform 1s ease-out; }
+.motion .sec.is-pending[data-rv="zoom"] .sec__in { opacity: 0; transform: scale(.94); }
+.motion .sec.is-shown[data-rv="zoom"] .sec__in { transition: opacity 1s ease-out, transform 1s ease-out; }
+.motion .sec.is-pending[data-rv="left"] .sec__in { opacity: 0; transform: translate3d(-38px, 0, 0); }
+.motion .sec.is-pending[data-rv="right"] .sec__in { opacity: 0; transform: translate3d(38px, 0, 0); }
+.motion .sec.is-shown[data-rv="left"] .sec__in, .motion .sec.is-shown[data-rv="right"] .sec__in { transition: opacity .9s ease-out, transform .9s ease-out; }
+
+/* ===== A：予約ボタンに数秒おきに薄い光が流れる ===== */
+@keyframes shine { 0%, 58% { transform: translateX(-130%); } 88%, 100% { transform: translateX(230%); } }
+.motion .hit--fv::after, .motion .hit--menu::after, .motion .hit--cta::after {
+  content: "";
+  position: absolute; top: 0; bottom: 0; left: 0;
+  width: 55%;
+  background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.20) 50%, rgba(255,255,255,0) 100%);
+  transform: translateX(-130%);
+  pointer-events: none;
+  animation: shine 5.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion .hit--fv::after, .motion .hit--menu::after, .motion .hit--cta::after { animation: none; display: none; }
+}
+
+/* ===== B：火の粉オーバーレイ ===== */
+#embers { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 60; pointer-events: none; }
+
+/* ===== C：FVのスローズーム（Ken Burns） ===== */
+.motion .sec--fv.is-in .sec__px img { animation: kenburns 9s ease-out forwards; }
+@keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.07); } }
+@media (prefers-reduced-motion: reduce) {
+  .motion .sec--fv.is-in .sec__px img { animation: none; }
 }
